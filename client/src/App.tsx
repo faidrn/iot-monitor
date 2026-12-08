@@ -3,7 +3,7 @@ import { ConnectionBadge } from './components/ConnectionBadge';
 import { DeviceDetails } from './components/DeviceDetails';
 import { DeviceList } from './components/DeviceList';
 import { useDevices } from './useDevices';
-import './style.css';
+import './index.css';
 
 export default function App() {
   const { devices, connection, loading, restError } = useDevices();
