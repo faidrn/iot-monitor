@@ -87,10 +87,9 @@ const timer = setInterval(() => {
   broadcast({ type: 'device.updated', device: d });
 }, 3000);
 
-const port = Number(process.env.PORT ?? 3001);
-httpServer.listen(port, () => {
-  console.log('REST: http://localhost:' + port);
-  console.log('WebSocket: ws://localhost:' + port + '/ws');
+const port = Number(process.env.PORT || 10000);
+httpServer.listen(port, '0.0.0.0', () => {
+  console.log(`Server listening on http://localhost:${port}`);
 });
 
 function shutdown() {
