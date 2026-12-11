@@ -1,6 +1,6 @@
 import type { Device } from './types';
 
-const API_URL = import.meta.env.VITE_APRI_URL ?? 'http://localhost:10000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
     const response = await fetch(url, { signal });
