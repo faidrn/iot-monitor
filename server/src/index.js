@@ -1,9 +1,15 @@
 import express from "express";
 import { createServer } from "node:http";
 import { WebSocket, WebSocketServer } from "ws";
+import cors from 'cors';
 
 
 const app = express();
+
+app.use(cors({
+  origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
+}));
+
 app.use(express.json());
 
 const httpServer = createServer(app);
